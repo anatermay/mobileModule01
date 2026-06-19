@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 
-/*  MIS ESTILOS  */
+// ==================== MI PALETA DE COLORES ====================
 
 const Color primaryCorporativeColor = Color.fromARGB(255, 134, 0, 45);
 const Color secondaryCorporativeColor = Color(0xFFD4AF37);
 const Color lightBackColor = Color.fromARGB(255, 255, 246, 246);
 const Color darkBackColor = Color.fromARGB(255, 9, 0, 3);
 
+// ==================== MAIN ====================
 void main() {
 	runApp(const MyApp());
 }
+
+
+// ==================== STATELESS APP ====================
 
 class MyApp extends StatelessWidget {
 	const MyApp({super.key});
@@ -28,6 +32,9 @@ class MyApp extends StatelessWidget {
 	}
 }
 
+
+// ==================== APP WIDGET ====================
+
 class WeatherHomeScreen extends StatefulWidget {
 	const WeatherHomeScreen({super.key});
 
@@ -37,18 +44,37 @@ class WeatherHomeScreen extends StatefulWidget {
 
 class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 	
-	// === NUESTRA MEMORIA (EL ESTADO) ===
+	// ==================== MIS VARIABLES ====================
 	String	_searchText = "";
-	bool		_isGeolocation = false;
-	int			_currentIndex = 0; 
+	bool	_isGeolocation = false;
+	int		_currentIndex = 0; 
 
-  final TextEditingController _searchController = TextEditingController();
+	late final PageController _pageController;
+	final TextEditingController _searchController = TextEditingController();
 	final List<String> _tabNames = ["Currently", "Today", "Weekly"];
 	final List<IconData> _tabIcons = [
 		Icons.cloud_outlined,
 		Icons.today_outlined,
 		Icons.calendar_month_outlined,
 	];
+
+
+	// ==================== INICIALIZACIÓN ====================
+
+	@override
+	void initState() {
+	super.initState();
+	_pageController = PageController();
+	}
+	@override
+	void dispose() {
+	_searchController.dispose();
+	_pageController.dispose();
+	super.dispose();
+	}
+
+
+	// ==================== ACCIONES DE NAVEGACIÓN ====================
 
 	void _onSearchSubmitted(String value) {
 		setState(() {
@@ -70,6 +96,9 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 		return "";
 	}
 
+
+	// ==================== INTERFAZ ====================
+
 	@override
 	Widget build(BuildContext context) {
 		final displayText = _getDisplayText();
@@ -86,24 +115,23 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 						borderRadius: BorderRadius.circular(12),
 					),
 					child: TextField(
-            controller: _searchController,
+		 				controller: _searchController,
 						textAlignVertical: TextAlignVertical.center,
 						style: const TextStyle(color: lightBackColor),
 						decoration: InputDecoration(
 							hintText: "Search location...",
 							hintStyle: TextStyle(color: lightBackColor),
 							suffixIcon: IconButton(icon: const Icon(Icons.search, color: lightBackColor),
-                onPressed: () {
-                  _onSearchSubmitted(_searchController.text,);
-                },
-              ),
+				onPressed: () {
+				  _onSearchSubmitted(_searchController.text,);
+				},
+			  ),
 							border: InputBorder.none,
 							contentPadding: EdgeInsets.symmetric(horizontal: 16),
 						),
 						onSubmitted: _onSearchSubmitted,
 					),
 				),
-				
 				actions: [
 					IconButton(
 						icon: const Icon(Icons.my_location),
@@ -131,12 +159,58 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 									),
 								),
 							),
-						Expanded(
+						/*Expanded(
 							child: Center(
 								child: Text(
-                  displayText.isNotEmpty ? "${_tabNames[_currentIndex]} - $displayText" : _tabNames[_currentIndex],
+									displayText.isNotEmpty ? "${_tabNames[_currentIndex]} - $displayText" : _tabNames[_currentIndex],
 									style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold, color: primaryCorporativeColor),
 								),
+							),
+						),*/
+						Expanded(
+							child: PageView(
+								controller: _pageController,
+
+								onPageChanged: (index) {
+								setState(() {
+									_currentIndex = index;
+								});
+								},
+
+								children: [
+								Center(
+									child: Text(
+									displayText.isNotEmpty ? "Currently - $displayText" : "Currently",
+									style: const TextStyle(
+										fontSize: 48,
+										fontWeight: FontWeight.bold,
+										color: primaryCorporativeColor,
+									),
+									),
+								),
+
+								Center(
+									child: Text(
+									displayText.isNotEmpty ? "Today - $displayText" : "Today",
+									style: const TextStyle(
+										fontSize: 48,
+										fontWeight: FontWeight.bold,
+										color: primaryCorporativeColor,
+									),
+									),
+								),
+
+								Center(
+									child: Text(
+									displayText.isNotEmpty ? "Weekly - $displayText" : "Weekly",
+									style: const TextStyle(
+										fontSize: 48,
+										fontWeight: FontWeight.bold,
+										color: primaryCorporativeColor,
+									),
+									),
+								),
+								],
 							),
 						),
 					],
@@ -148,7 +222,15 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 			bottomNavigationBar: BottomNavigationBar(
 				currentIndex: _currentIndex,
 				onTap: (index) {
-					setState(() => _currentIndex = index);
+					setState(() {
+						_currentIndex = index;
+					});
+
+					_pageController.animateToPage(
+						index,
+						duration: const Duration(milliseconds: 300),
+						curve: Curves.easeInOut,
+					);
 				},
 				backgroundColor: primaryCorporativeColor,
 				selectedItemColor: secondaryCorporativeColor,
