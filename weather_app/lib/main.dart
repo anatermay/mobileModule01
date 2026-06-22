@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 
 // ==================== MI PALETA DE COLORES ====================
 
-const Color primaryCorporativeColor = Color.fromARGB(255, 134, 0, 45);
-const Color secondaryCorporativeColor = Color(0xFFD4AF37);
+const Color primaryCorporativeColor = Color.fromARGB(255, 56, 0, 134);
+const Color secondaryCorporativeColor = Color.fromARGB(255, 55, 212, 194);
 const Color lightBackColor = Color.fromARGB(255, 255, 246, 246);
 const Color darkBackColor = Color.fromARGB(255, 9, 0, 3);
+
+const TextStyle bodyTextStyle = TextStyle(
+	fontSize: 48,
+	fontWeight: FontWeight.bold,
+	color: primaryCorporativeColor,
+);
 
 // ==================== MAIN ====================
 void main() {
@@ -144,29 +150,6 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 			body: SafeArea(
 				child: Column(
 					children: [
-						if (displayText.isNotEmpty)
-							Container(
-								width: double.infinity,
-								padding: const EdgeInsets.all(12),
-								color: primaryCorporativeColor,
-								child: Text(
-									"${_tabNames[_currentIndex]} - $displayText",
-									textAlign: TextAlign.center,
-									style: const TextStyle(
-										fontSize: 18,
-										fontWeight: FontWeight.bold,
-										color: secondaryCorporativeColor,
-									),
-								),
-							),
-						/*Expanded(
-							child: Center(
-								child: Text(
-									displayText.isNotEmpty ? "${_tabNames[_currentIndex]} - $displayText" : _tabNames[_currentIndex],
-									style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold, color: primaryCorporativeColor),
-								),
-							),
-						),*/
 						Expanded(
 							child: PageView(
 								controller: _pageController,
@@ -180,36 +163,24 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 								children: [
 								Center(
 									child: Text(
-									displayText.isNotEmpty ? "Currently - $displayText" : "Currently",
-									style: const TextStyle(
-										fontSize: 48,
-										fontWeight: FontWeight.bold,
-										color: primaryCorporativeColor,
-									),
+                    displayText.isNotEmpty ? "Currently - $displayText" : "Currently",
+                    style: displayText == "Geolocation" ? bodyTextStyle.copyWith(fontSize: 24) : bodyTextStyle,
 									),
 								),
 
 								Center(
 									child: Text(
-									displayText.isNotEmpty ? "Today - $displayText" : "Today",
-									style: const TextStyle(
-										fontSize: 48,
-										fontWeight: FontWeight.bold,
-										color: primaryCorporativeColor,
-									),
+								  	displayText.isNotEmpty ? "Today - $displayText" : "Today",
+                    style: displayText == "Geolocation" ? bodyTextStyle.copyWith(fontSize: 24) : bodyTextStyle,
 									),
 								),
 
 								Center(
 									child: Text(
-									displayText.isNotEmpty ? "Weekly - $displayText" : "Weekly",
-									style: const TextStyle(
-										fontSize: 48,
-										fontWeight: FontWeight.bold,
-										color: primaryCorporativeColor,
+								  	displayText.isNotEmpty ? "Weekly - $displayText" : "Weekly",
+                    style: displayText == "Geolocation" ? bodyTextStyle.copyWith(fontSize: 24) : bodyTextStyle,
 									),
 									),
-								),
 								],
 							),
 						),
