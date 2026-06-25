@@ -1,25 +1,8 @@
 import 'package:flutter/material.dart';
-
-// ==================== MI PALETA DE COLORES ====================
-
-const Color primaryCorporativeColor = Color.fromARGB(255, 56, 0, 134);
-const Color secondaryCorporativeColor = Color.fromARGB(255, 55, 212, 194);
-const Color lightBackColor = Color.fromARGB(255, 255, 246, 246);
-const Color darkBackColor = Color.fromARGB(255, 9, 0, 3);
-
-const TextStyle bodyTextStyle = TextStyle(
-	fontSize: 48,
-	fontWeight: FontWeight.bold,
-	color: primaryCorporativeColor,
-);
-
-// ==================== MAIN ====================
+import 'theme/app_theme.dart';
 void main() {
 	runApp(const MyApp());
 }
-
-
-// ==================== STATELESS APP ====================
 
 class MyApp extends StatelessWidget {
 	const MyApp({super.key});
@@ -29,17 +12,11 @@ class MyApp extends StatelessWidget {
 		return MaterialApp(
 			title: 'Weather App',
 			debugShowCheckedModeBanner: false,
-			theme: ThemeData.dark().copyWith(
-				primaryColor: secondaryCorporativeColor,
-				scaffoldBackgroundColor: darkBackColor,
-			),
+			theme: AppTheme.darkTheme,
 			home: const WeatherHomeScreen(),
 		);
 	}
 }
-
-
-// ==================== APP WIDGET ====================
 
 class WeatherHomeScreen extends StatefulWidget {
 	const WeatherHomeScreen({super.key});
@@ -47,6 +24,7 @@ class WeatherHomeScreen extends StatefulWidget {
 	@override
 	State<WeatherHomeScreen> createState() => _WeatherHomeScreenState();
 }
+
 
 class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 	
@@ -63,7 +41,6 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 		Icons.today_outlined,
 		Icons.calendar_month_outlined,
 	];
-
 
 	// ==================== INICIALIZACIÓN ====================
 
@@ -126,14 +103,14 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 						style: const TextStyle(color: lightBackColor),
 						decoration: InputDecoration(
 							hintText: "Search location...",
-							hintStyle: TextStyle(color: lightBackColor),
+							hintStyle: const TextStyle(color: lightBackColor),
 							suffixIcon: IconButton(icon: const Icon(Icons.search, color: lightBackColor),
 				onPressed: () {
 				  _onSearchSubmitted(_searchController.text,);
 				},
 			  ),
 							border: InputBorder.none,
-							contentPadding: EdgeInsets.symmetric(horizontal: 16),
+							contentPadding: EdgeInsets.symmetric(horizontal: 16,),
 						),
 						onSubmitted: _onSearchSubmitted,
 					),
@@ -147,7 +124,14 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 			),
 
 			// ==================== CUERPO CENTRAL (Body) ====================
-			body: SafeArea(
+			body: Container(
+				decoration: const BoxDecoration(
+					image: DecorationImage(image: AssetImage('lib/theme/background.png'),
+					fit: BoxFit.cover,
+					opacity: 0.27,
+					)
+				),
+				child: SafeArea(
 				child: Column(
 					children: [
 						Expanded(
@@ -186,7 +170,7 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 						),
 					],
 				),
-			),
+			),),
 
 			// ==================== BARRA DE NAVEGACIÓN (Bottom Bar) ====================
 
